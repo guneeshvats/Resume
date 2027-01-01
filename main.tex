@@ -1,0 +1,183 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[
+top=0.32in,
+bottom=0.32in,
+left=0.48in,
+right=0.48in
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accent}{RGB}{0,74,125}
+\definecolor{textgray}{RGB}{45,45,45}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\color{textgray}
+\urlstyle{same}
+
+% ---------- Typography ----------
+\newcommand{\resumeName}[1]{{\fontsize{23pt}{25pt}\selectfont\bfseries #1}}
+
+\newcommand{\roleline}[4]{%
+\needspace{2.5\baselineskip}%
+\textbf{#1} \enspace--\enspace \href{#3}{\textbf{#2}}
+\hfill {\small\textit{#4}}\par
+}
+
+\newcommand{\eduline}[2]{%
+\textbf{#1}\hfill {\small\textit{#2}}\par
+}
+
+% Coschool full-time role
+\newcommand{\coschoolline}[3]{%
+\needspace{2.5\baselineskip}%
+
+\textbf{#1} \enspace--\enspace \href{#3}{\textbf{#2}}\par
+{\fontsize{8.15pt}{9pt}\selectfont\textit{Full-Time: Jun 2026 -- Nov 2026 \enspace|\enspace Hyderabad}}\par
+
+}
+
+\titleformat{\section}
+{\needspace{1.5\baselineskip}\fontsize{11.5pt}{13pt}\selectfont\bfseries\color{accent}}
+{}{0pt}{}
+[\vspace{1.5pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{5.0pt}{3.25pt}
+
+\setlist[itemize]{
+leftmargin=1.25em,
+label=\textbullet,
+topsep=0.7pt,
+itemsep=0.65pt,
+parsep=0pt,
+partopsep=0pt
+}
+
+\begin{document}
+\fontsize{9.0pt}{9.6pt}\selectfont
+
+% ============================================================
+% HEADER
+% ============================================================
+\begin{center}
+\resumeName{Guneesh Vats}\\[0.75pt]
+\small
+\href{mailto:guneeshvats12@gmail.com}{guneeshvats12@gmail.com}
+\enspace\textbar\enspace +91-870-813-6561
+\enspace\textbar\enspace \href{https://www.linkedin.com/in/guneeshvats/}{LinkedIn}
+\enspace\textbar\enspace \href{https://github.com/guneeshvats}{GitHub}
+\enspace\textbar\enspace \href{https://scholar.google.com/citations?user=8d4WIgEAAAAJ\&hl=en}{Google Scholar}
+\end{center}
+
+\vspace{-2.0pt}
+\textit{Applied ML researcher with an M.S. (Research) from IIIT Hyderabad and publications at EMNLP and IEEE WCNC. Develops statistical and deep learning models, designs controlled experiments, and translates research in NLP, information retrieval and multimodal learning into production ML improvements.}
+
+% ============================================================
+% EDUCATION
+% ============================================================
+\section{Education}
+\eduline{International Institute of Information Technology (IIIT), Hyderabad}{Aug 2020 -- Jun 2025}
+\textbf{B.Tech and M.S. (Research), Electronics and Communication Engineering (ECE)} \hfill B.Tech GPA: \textbf{8.00/10}\\[-1pt]
+\textbf{MS Thesis:} \href{https://drive.google.com/file/d/1VXiQ0Zrb8ch_lbO1K4l6FU4h5PMg_xVr/view?usp=sharing}{Change-Point Detection via Structured Projections: From Channel Codes to Embeddings}\\[-1pt]
+\textbf{Honors:} Dean's List (Top 1\% -- Monsoon '21, Spring '23) \enspace|\enspace 7th globally, IEEE ICASSP Grand Challenge 2025 \enspace|\enspace Flipkart Grid 2023 Finalist
+
+% ============================================================
+% EXPERIENCE
+% ============================================================
+\section{Professional Experience}
+
+\roleline{Machine Learning Engineer -- II}{Phenom}{https://www.phenom.com/}{Nov 2026 -- Present}
+\begin{itemize}
+\item \textbf{LLM Reranking:} Trained a candidate-profile reranker using cached embedding tokens and cascaded on-policy knowledge distillation (GPT-5.5 $\rightarrow$ Qwen 8B $\rightarrow$ 0.6B). Mined hard negatives and validated synthetic labels via pointwise, setwise and listwise likelihood scoring, yielding \textbf{92.5\% fewer parameters} than the 8B model.
+\item \textbf{Query-Adaptive Hybrid Retrieval:} Trained an MLP to learn query-conditioned weights for BM25 and dense retrieval via weighted reciprocal rank fusion (RRF) in Elasticsearch; evaluated against fixed-weight RRF using recruiter-annotated relevance judgments and Recall@K/nDCG@K.
+\end{itemize}
+\vspace{2pt}
+\coschoolline{Machine Learning Engineer}{Coschool AI}{https://www.coschool.ai/}
+\begin{itemize}
+\item Developed a Gaussian mixture model (GMM) for on/off-topic query classification (\textbf{95\% accuracy}) and an MLP over conversational embeddings for context-shift detection (\textbf{F1 0.86, ROC-AUC $>$ 0.90}), replacing a cosine-similarity heuristic for context shifts.
+\item Fine-tuned YOLOv11 nano and small models for worksheet label and separator detection (\textbf{mAP@50 0.975}); deployed a Kubernetes-hosted inference service for question matching and cross-page answer stitching.
+\item Evaluated retrieval across \textbf{8,500 requests}; selected a cross-encoder reranker over a cosine-similarity baseline and calibrated relevance thresholds on 98K chunks, reducing prompt tokens by 40\% at comparable grading quality.
+\item Designed a controlled A/B experiment for prompt-prefix caching; reduced input-token cost by \textbf{70\%} and total request cost by 36\%, with a 0.18-mark difference within observed run-to-run grading variance.
+\item Benchmarked 13 GPT and Claude models on 248 questions for batched multimodal grading; reduced input tokens by 75\% and cost by 47\% versus per-question inference, with no mis-mapped answers in the evaluation.
+\end{itemize}
+\vspace{2pt}
+\roleline{Applied Research Scientist (ARS)}{ServiceNow}{https://www.servicenow.com/}{Jan 2026 -- Jun 2026}
+\begin{itemize}
+\item Developed \href{https://aclanthology.org/2026.emnlp-industry.204/}{\textbf{REDACT (EMNLP 2026)}}, a controlled multilingual PII benchmark of 13,427 records and 324K annotations across 25 languages, 51 entity types and 9 scripts; designed a seven-stage pipeline with deterministic span alignment, verification and deduplication.
+\item Evaluated Presidio, GLiNER, OpenAI Privacy Filter and frontier LLMs using exact, partial and fuzzy span matching; characterized failures across languages, entity types, disclosure forms and sensitivity tiers.
+\item Designed an ITSM agent benchmark with \textbf{1,000 synthetic incidents}, 2,280 knowledge articles, 4 workflows, 7 ReAct agents and 20 tools; defined 75+ metrics covering retrieval, reasoning, tool use, task completion and safety.
+\item Developed label-free distribution-shift monitoring with Evidently and NannyML for numerical, categorical and text data when ground-truth labels are delayed.
+\end{itemize}
+\vspace{2pt}
+\roleline{Founding Machine Learning Engineer}{Alonzo AI}{https://alonzoai.in/}{Sep 2024 -- Dec 2025}
+\begin{itemize}
+\item Developed schema-aware natural-language-to-SQL/MongoDB analytics and automated evaluation across heterogeneous schemas; achieved \textbf{95\% extraction accuracy and 98\% query accuracy}.
+\item Built dense retrieval with SBERT, metadata filtering, cross-encoder reranking and score-based context pruning, reducing query latency by 40\% and LLM API cost by 30\%.
+\item Extracted granular sports statistics and rare-event metadata from legacy recordbooks using fine-tuned YOLO and AWS Textract, supporting schema reconciliation and source-linked review.
+\end{itemize}
+\vspace{2pt}
+\roleline{ML Engineer Intern (Speech)}{Adalat AI}{https://adalat.ai/}{Jun 2024 -- Aug 2024}
+\begin{itemize}
+\item Fine-tuned Whisper using LoRA/PEFT on \textbf{30K minutes} of multi-speaker speech with PyAnnote diarization and log-mel alignment; reduced word error rate to 21.4\% (18 percentage-point improvement).
+\item Optimized real-time ASR inference with GPU caching, batching and speaker-aware preprocessing; deployed via FastAPI and NVIDIA Riva at approximately 100 ms latency.
+\end{itemize}
+\vspace{2pt}
+\roleline{ML Engineer Intern}{Proxzar AI}{https://solutions.proxzar.ai/}{Jan 2024 -- Apr 2024}
+\begin{itemize}
+\item Developed schema-constrained extraction for 1M+ products using LLaMA-2/Mistral-7B, LoRA and synthetic data; improved semantic search precision by 22\% using NER and graph embeddings in Neo4j.
+\end{itemize}
+\section{Academic Research}
+\textbf{M.S. Research -- Statistical and Neural Change-Point Detection, IIIT Hyderabad}
+\begin{itemize}
+\item Developed probabilistic detection methods using structured projections of noisy binary codewords; compared maximum likelihood estimation, CUSUM, PELT and CNNs through Monte Carlo experiments across coding and noise configurations.
+\end{itemize}
+
+% ============================================================
+% PUBLICATIONS
+% ============================================================
+\section{Recent Publications}
+
+{\fontsize{8.65pt}{9.55pt}\selectfont
+\begin{itemize}[itemsep=1.0pt,topsep=0.4pt]
+
+\item \href{https://aclanthology.org/2026.emnlp-industry.204/}{\textbf{REDACT: A Systematically Controlled Multilingual Benchmark for Personal Information Detection}} -- \textit{EMNLP 2026, Industry Track}
+
+\item \href{https://ieeexplore.ieee.org/document/11555272}{\textbf{Neural-Network Based Change-Point Detection for Binary Linear Block Codes}} -- \textit{IEEE WCNC 2026, Published}
+
+\item \href{https://ieeexplore.ieee.org/document/11555449}{\textbf{Detecting Convolutional Codes via a Markovian Statistic}} -- \textit{IEEE WCNC 2026, Published}
+
+\item \href{https://arxiv.org/abs/2412.20213}{\textbf{Decoding Emotion: Speech Perception Patterns in Individuals with Self-reported Depression}} -- \textit{IEEE O-COCOSDA, 2024, Published}
+
+
+\end{itemize}
+}
+
+% ============================================================
+% SKILLS
+% ======================================
+\section{Technical Skills}
+\begin{itemize}[itemsep=1pt,topsep=0.5pt]
+\item \textbf{Programming \& Data:} Python, SQL, C/C++, PostgreSQL, MongoDB, Neo4j
+\item \textbf{Machine Learning \& Statistics:} Statistical modeling, supervised learning, GMM, MLE, change-point detection, Monte Carlo simulation, A/B testing, threshold calibration, F1, ROC-AUC
+\item \textbf{Deep Learning \& NLP:} PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, LLM evaluation, LoRA/PEFT, multilingual NLP, ASR, Whisper, multimodal learning, computer vision, agentic AI
+\item \textbf{Information Retrieval:} Dense/sparse retrieval, hybrid search, cross-encoder reranking, RAG, SBERT, FAISS, Milvus, vector search, graph embeddings
+\item \textbf{ML Deployment:} AWS (EC2, S3, SageMaker), Docker, Kubernetes, FastAPI, ONNX, CUDA, NVIDIA Riva, GitHub Actions, Evidently, NannyML
+\end{itemize}
+\end{document}
