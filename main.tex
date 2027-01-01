@@ -1,0 +1,202 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[
+top=0.18in,
+bottom=0.23in,
+left=0.45in,
+right=0.45in
+]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accent}{RGB}{0,74,125}
+\definecolor{textgray}{RGB}{45,45,45}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+\input{glyphtounicode}
+\pdfgentounicode=1
+\fi
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\color{textgray}
+\urlstyle{same}
+
+% ---------- Typography ----------
+\newcommand{\resumeName}[1]{{\fontsize{23pt}{25pt}\selectfont\bfseries #1}}
+
+\newcommand{\roleline}[4]{%
+\needspace{2.5\baselineskip}%
+\textbf{#1} \enspace--\enspace \href{#3}{\textbf{#2}}
+\hfill {\small\textit{#4}}\par
+}
+
+\newcommand{\eduline}[2]{%
+\textbf{#1}\hfill {\small\textit{#2}}\par
+}
+
+\titleformat{\section}
+{\needspace{1.5\baselineskip}\fontsize{11.5pt}{13pt}\selectfont\bfseries\color{accent}}
+{}{0pt}{}
+[\vspace{1.5pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{5.25pt}{3.75pt}
+
+\setlist[itemize]{
+leftmargin=1.25em,
+label=\textbullet,
+topsep=0.45pt,
+itemsep=0.85pt,
+parsep=0pt,
+partopsep=0pt
+}
+
+\begin{document}
+\fontsize{9.1pt}{9.7pt}\selectfont
+
+% ============================================================
+% HEADER
+% ============================================================
+\begin{center}
+\resumeName{Guneesh Vats}\\[0.75pt]
+\small
+\href{mailto:guneeshvats12@gmail.com}{guneeshvats12@gmail.com}
+\enspace\textbar\enspace +91-870-813-6561
+\enspace\textbar\enspace \href{https://www.linkedin.com/in/guneeshvats/}{LinkedIn}
+\enspace\textbar\enspace \href{https://github.com/guneeshvats}{GitHub}
+\enspace\textbar\enspace \href{https://scholar.google.com/citations?user=8d4WIgEAAAAJ\&hl=en}{Google Scholar}
+\end{center}
+
+\vspace{-2.0pt}
+Machine Learning Engineer building production ML systems across LLMs, retrieval, multimodal learning, and speech. Experience spans model development, evaluation, inference optimization, and ML-backed services, supported by a strong research background.
+
+% ============================================================
+% EDUCATION
+% ============================================================
+\section{Education}
+\eduline{International Institute of Information Technology (IIIT), Hyderabad}{Aug 2020 -- Jun 2025}
+\textbf{B.Tech and M.S. (Research), Electronics and Communication Engineering (ECE)} \hfill MS GPA: \textbf{8.70/10} \enspace|\enspace B.Tech GPA: \textbf{8.00/10}\\[-1pt]
+\textbf{MS Thesis:} \href{https://drive.google.com/file/d/1VXiQ0Zrb8ch_lbO1K4l6FU4h5PMg_xVr/view?usp=sharing}{Change-Point Detection via Structured Projections: From Channel Codes to Embeddings}\\[-1pt]
+\textbf{Honors:} Dean's List (Top 1\% -- Monsoon '21, Spring '23) \enspace|\enspace 7th globally, IEEE ICASSP Grand Challenge 2025 \enspace|\enspace Flipkart Grid 2023 Finalist
+
+% ============================================================
+% EXPERIENCE
+% ============================================================
+\section{Experience}
+
+\roleline{Machine Learning Engineer -- II}{Phenom}{https://www.phenom.com/}{Nov 2026 -- Present}
+\begin{itemize}
+\item \textbf{LLM Reranking:} Trained a candidate-profile reranker using cached embedding tokens and cascaded on-policy knowledge distillation (GPT-5.5 $\rightarrow$ Qwen 8B $\rightarrow$ 0.6B). Mined hard negatives and validated synthetic labels via pointwise, setwise and listwise likelihood scoring, yielding \textbf{92.5\% fewer parameters} than the 8B model.
+\item \textbf{Query-Adaptive Hybrid Retrieval:} Trained an MLP to learn query-conditioned weights for BM25 and dense retrieval via weighted reciprocal rank fusion (RRF) in Elasticsearch; evaluated against fixed-weight RRF using recruiter-annotated relevance judgments and Recall@K/nDCG@K.
+\end{itemize}
+\vspace{2pt}
+
+\roleline{Machine Learning Engineer}{Coschool AI}{https://www.coschool.ai/}{Jun 2026 -- Nov 2026 \enspace|\enspace Hyderabad}
+\begin{itemize}
+\item \textbf{Question-level Multimodal Evaluation:} Built a handwritten-answer evaluation system with rubric-guided VLM scoring, achieving \textbf{95\% accuracy}; direct-image evaluation reduced inference latency and cost by 35\%.
+\item Cut per-request LLM input-token cost by \textbf{70\%} (\$0.0125 $\rightarrow$ \$0.0038; 36\% lower total cost) via \textbf{prompt prefix caching}, raising cache hits from 53\% to 87\% with cyclic cache keys while preserving grading stability.
+
+\item Improved RAG retrieval efficiency by adding a \textbf{cross-encoder re-ranker} over cosine-retrieved candidates and calibrating score-based filtering, reducing prompt tokens by \textbf{\textasciitilde40\%} while maintaining grading quality.
+\item \textbf{Worksheet Segmentation Service:} Fine-tuned YOLOv11 (nano \& small) for label/separator detection (\textbf{mAP50 0.975}) and deployed a Kubernetes-hosted FastAPI service supporting VLM question matching, cross-page answer stitching, and separator recovery.
+
+
+
+\item \textbf{Worksheet-level Batched Grading:} Evaluated every question in an answer script against its rubric in a single VLM call; benchmarked 8 GPT and 5 Claude models, \textbf{reducing input tokens by \textasciitilde75\% and evaluation cost by \textasciitilde47\%} without mis-mapped answers.
+\item Devised a Gaussian Mixture Model–based classifier to detect on- and off-topic queries in chatbot conversations with 95\% accuracy. 
+
+
+
+\end{itemize}
+\vspace{2pt}
+
+\roleline{Applied Research Scientist (ARS)}{ServiceNow}{https://www.servicenow.com/}{Jan 2026 -- Jun 2026 \enspace|\enspace Hyderabad}
+\begin{itemize}
+
+\item \textbf{\href{https://arxiv.org/abs/2606.19881}{REDACT} -- Multilingual PII Benchmark:} Built an EMNLP 2026 benchmark with \textbf{13,427 records and 324K annotations} across 51 entity types, 25 languages, and 9 scripts for controlled failure analysis.
+
+\item Engineered a \textbf{7-stage LLM data pipeline} for controlled generation, deterministic span alignment, verification, repair, semantic dedup, and release auditing; incorporated disclosure form and sensitivity metadata to support fine-grained evaluation.
+
+\item Evaluated \textbf{Presidio, GLiNER, OpenAI Privacy Filter \& frontier LLMs} using exact, partial, and fuzzy span matching, exposing failures across language, entity type, disclosure form, and sensitivity tier.
+
+\item \textbf{ITSM Agent Benchmark:} Built a \textbf{13-stage synthetic-data pipeline} converting patterns from enterprise ITSM incidents into \textbf{1,000 synthetic incidents with 43 fields}, with normalization, clustering, stratified sampling, validation, repair, and re-validation.
+
+\item Architected a \textbf{3-tier ITSM evaluation framework} culminating in a simulated ServiceNow environment with \textbf{4 workflows, 7 ReAct agents, and 20 workflow-facing tools} for triage, retrieval, routing, resolution planning, action execution, and post-incident review.
+
+\item Built a \textbf{2,280-article knowledge base} with hard negatives and abstention cases; designed \textbf{75+ metrics across 7 dimensions} covering correctness, tool efficiency, workflow completion, information use, and safety.
+
+\end{itemize}
+\vspace{2pt}
+
+\roleline{Founding Machine Learning Engineer}{Alonzo AI}{https://alonzoai.in/}{Sep 2024 -- Dec 2025 \enspace|\enspace Hyderabad}
+\begin{itemize}
+
+\item \textbf{Sports Intelligence CMS:} Architected a multimodal platform using fine-tuned YOLO and AWS Textract to digitize legacy record books, reconcile statistics against production schemas, and support source-linked review, correction, approval, and publishing.
+\item Developed a rare-event discovery and publishing layer over the structured sports database, combining rarity attributes, historical context, and record-level metadata to surface noteworthy performances and support direct publishing to social channels.
+\item \textbf{Conversational Sports Analytics:} Built a schema-aware engine that extracts entities, metrics, filters, and time constraints, maps them to supported query types, and populates validated SQL/MongoDB templates for execution in the CMS.
+
+\item Built a \textbf{schema-aware retrieval layer} with SBERT embeddings indexed in Milvus, combining metadata filtering, cross-encoder reranking, and score-based context pruning to retrieve relevant schemas and fields; \textbf{reduced query latency by 40\% and LLM API cost by 30\%}.
+
+\item Built an \textbf{automated evaluation and regression framework} validating information extraction, schema mapping, generated queries, and execution results across client schemas, achieving \textbf{95\% extraction accuracy and 98\% database-query accuracy}; used pytest for functional regression and JMeter/Locust for latency and load testing.
+\end{itemize}
+\vspace{2pt}
+
+\roleline{ML Researcher}{IIIT Hyderabad}{https://www.iiit.ac.in/}{Jun 2022 -- Aug 2024 \enspace|\enspace Hyderabad}
+\begin{itemize}
+\item \textbf{SPL -- Decoding Emotion:} Analyzed affective-speech alongside PANAS mood and PHQ-9 depression scores, finding group differences chiefly for neutral speech while sadness and anger responses remained consistent across all perception measures. \href{https://arxiv.org/abs/2412.20213}{Paper}
+\item \textbf{SPL -- IIITSaint-EmoMDB:} Built a 1,000-utterance Malayalam speech corpus spanning four emotion classes, and analyzed valence-arousal ratings from 150 participants alongside PHQ-9/GAD-7 scores. \href{https://ieeexplore.ieee.org/abstract/document/10800549}{Paper}
+\item \textbf{SPCRC -- Neural Change-Point Detection:} Designed a two-stage method to detect transitions between binary linear block codes, combining structured projections for coarse localization with neural refinement. \href{https://ieeexplore.ieee.org/document/11555272}{Paper}
+\item \textbf{SPCRC -- Convolutional-Code Detection:} Developed a Markovian-statistic approach for blind detection of convolutional codes from received communication signals. \href{https://ieeexplore.ieee.org/document/11555449}{Paper}
+\end{itemize}
+\vspace{2pt}
+
+
+\vspace{0pt}
+
+% ============================================================
+% PUBLICATIONS
+% ============================================================
+\section{\texorpdfstring{Recent Publications\hfill{\small\normalfont\textit{Complete list on \href{https://scholar.google.com/citations?user=8d4WIgEAAAAJ\&hl=en}{Google Scholar}.}}}{Recent Publications}}
+
+{\fontsize{8.65pt}{9.55pt}\selectfont
+\begin{itemize}[itemsep=1.0pt,topsep=0.4pt]
+
+\item \href{https://arxiv.org/abs/2606.19881}{\textbf{REDACT: A Systematically Controlled Multilingual Benchmark for Personal Information Detection}} -- \textit{EMNLP 2026, Accepted}
+
+\item \href{https://ieeexplore.ieee.org/document/11555272}{\textbf{Neural-Network Based Change-Point Detection for Binary Linear Block Codes}} -- \textit{IEEE WCNC 2026, Published}
+
+\item \href{https://ieeexplore.ieee.org/document/11555449}{\textbf{Detecting Convolutional Codes via a Markovian Statistic}} -- \textit{IEEE WCNC 2026, Published}
+
+\item \href{https://arxiv.org/abs/2412.20213}{\textbf{Decoding Emotion: Speech Perception Patterns in Individuals with Self-reported Depression}} -- \textit{IEEE O-COCOSDA, 2024, Published}
+
+
+\end{itemize}
+}
+
+% ============================================================
+% SKILLS
+% ======================================
+\section{Technical Skills}
+\begin{itemize}[itemsep=1.0pt,topsep=0.5pt]
+
+\item \textbf{Languages \& ML:} Python, C/C++, PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers
+
+\item \textbf{LLMs \& Retrieval:} LLM Fine-Tuning (LoRA/PEFT), LLM Evaluation, Prompt version control, RAG, Milvus, Pinecone, ChromaDB
+
+\item \textbf{Multimodal \& Speech:} VLMs, YOLO, OCR/Document AI, Whisper, PyAnnote, NVIDIA Riva \& NeMo
+
+\item \textbf{ML Systems \& Serving:} FastAPI, Docker, Kubernetes, CUDA, ONNX, AWS (EC2, S3, SageMaker), GitHub Actions, Kubernetes, Flask
+
+\item \textbf{Data, Observability \& Testing:} SQL, PostgreSQL, MongoDB, Redis, Neo4j, Prometheus, Grafana, pytest, JMeter, Locust, A/B Testing
+
+\end{itemize}
+\end{document}
