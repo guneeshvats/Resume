@@ -6,11 +6,12 @@ Machine Learning Engineer and applied ML researcher working on LLMs, information
 
 Each version of my resume is on its own branch, with a PDF and its LaTeX source.
 
-| Resume | PDF | Branch |
-| --- | --- | --- |
-| Machine Learning Engineer | [View PDF](https://github.com/guneeshvats/Resume/blob/MLE/Guneesh_Vats_MLE.pdf) | [MLE](https://github.com/guneeshvats/Resume/tree/MLE) |
-| Applied Scientist | [View PDF](https://github.com/guneeshvats/Resume/blob/Applied_Scientist/Guneesh_Vats_Applied_Scientist.pdf) | [Applied_Scientist](https://github.com/guneeshvats/Resume/tree/Applied_Scientist) |
-| Research CV | [View PDF](https://github.com/guneeshvats/Resume/blob/Research_CV/Guneesh_Vats_Research_CV.pdf) | [Research_CV](https://github.com/guneeshvats/Resume/tree/Research_CV) |
+| Resume | Intended for | PDF | Branch |
+| --- | --- | --- | --- |
+| Machine Learning Engineer (MLE) | Roles building, deploying and maintaining machine learning systems in production | [View PDF](https://github.com/guneeshvats/Resume/blob/MLE/Guneesh_Vats_MLE.pdf) | [MLE](https://github.com/guneeshvats/Resume/tree/MLE) |
+| Software Development Engineer (SDE) | Software engineering roles, particularly on teams working with search, data or machine learning | [View PDF](https://github.com/guneeshvats/Resume/blob/SDE/Guneesh_Vats_SDE.pdf) | [SDE](https://github.com/guneeshvats/Resume/tree/SDE) |
+| Applied Scientist | Roles applying statistical modeling, experimentation and ML research to product problems | [View PDF](https://github.com/guneeshvats/Resume/blob/Applied_Scientist/Guneesh_Vats_Applied_Scientist.pdf) | [Applied_Scientist](https://github.com/guneeshvats/Resume/tree/Applied_Scientist) |
+| Research CV | Research positions and collaborations in academia or industry | [View PDF](https://github.com/guneeshvats/Resume/blob/Research_CV/Guneesh_Vats_Research_CV.pdf) | [Research_CV](https://github.com/guneeshvats/Resume/tree/Research_CV) |
 
 ## Building from source
 
